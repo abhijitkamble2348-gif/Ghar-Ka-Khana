@@ -48,13 +48,17 @@ body.light {
 .topbar {
   position: sticky;
   top: 0;
-  z-index: 20;
+  left: 0;
+  right: 0;
+  width: 100%;
+  z-index: 100;
   display: flex;
   justify-content: space-between;
   align-items: center;
   padding: 14px 24px;
   background: var(--topbar);
   backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
   border-bottom: 1px solid var(--border);
 }
 
@@ -100,7 +104,7 @@ body.light {
   cursor: pointer;
 }
 
-.container { max-width: 1080px; margin: 22px auto; padding: 0 16px; display: grid; gap: 18px; }
+.container { max-width: 1080px; margin: 16px auto 22px; padding: 0 16px; display: grid; gap: 18px; }
 .bento-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
 .two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
 
@@ -129,6 +133,8 @@ body.light .card { box-shadow: 0 8px 28px rgba(24, 24, 27, 0.05); }
 }
 
 .reminder-banner {
+  flex-wrap: wrap;
+  gap: 10px;
   border-left: 4px solid var(--red);
   background: rgba(244, 63, 94, 0.12);
 }
