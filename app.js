@@ -173,7 +173,7 @@ function handleLogin(e) {
 
   state.user = {
     name: name || (selectedRole === "owner" ? "Mess Owner" : "Student"),
-    phone: phone || "9876543210",
+    phone: phone || "8010186408",
     email: "",
     room: selectedRole === "owner" ? "Admin" : room,
     role: selectedRole
