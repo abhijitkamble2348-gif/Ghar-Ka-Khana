@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login — Ghar Ka Khana</title>
+  <link rel="stylesheet" href="index.css" />
+</head>
+<body>
+  <div class="auth-wrap">
+    <div class="auth-card">
+        <div style="display:flex; justify-content:flex-end; margin-bottom:6px;">
+  <button id="themeToggleBtn" class="theme-btn" type="button" onclick="toggleTheme()" title="Toggle Light/Dark Mode">
+    ☀️
+  </button>
+</div>
+      <div class="brand">
+        <span class="logo">🍛</span>
+        <div>
+          <h1>Ghar Ka Khana</h1>
+          <p class="subtitle">Student Food Mess Management</p>
+        </div>
+      </div>
+
+      <div class="role-tabs">
+        <button id="tabStudent" class="role-tab active" type="button" onclick="setLoginRole('student')">Student</button>
+        <button id="tabOwner" class="role-tab" type="button" onclick="setLoginRole('owner')">Mess Owner</button>
+      </div>
+
+      <form class="stack" onsubmit="handleLogin(event)">
+        <label>
+          <span>Full Name</span>
+          <input type="text" id="loginName" placeholder="e.g., Abhijit Kamble" required />
+        </label>
+        <label>
+          <span>Phone Number</span>
+          <input type="tel" id="loginPhone" placeholder="e.g., 9876543210" required />
+        </label>
+        <label id="roomField">
+          <span>Hostel / Room No.</span>
+          <input type="text" id="loginRoom" placeholder="e.g., Room 204" />
+        </label>
+        <button type="submit" class="btn-primary">Login & Continue →</button>
+      </form>
+      <p class="note">Demo login: data is saved locally in your browser.</p>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

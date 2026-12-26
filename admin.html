@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Owner Dashboard — Ghar Ka Khana</title>
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body onload="initAdminPage()">
+  <header class="topbar">
+    <a href="admin.html" class="brand">
+      <span class="logo">🍛</span>
+      <div>
+        <h1>Ghar Ka Khana</h1>
+        <p class="subtitle">Mess Owner Portal</p>
+      </div>
+    </a>
+    <nav class="nav-links">
+      <a href="admin.html" class="active">Dashboard</a>
+      <a href="profile.html">Profile</a>
+      <button id="themeToggleBtn" class="theme-btn" type="button" onclick="toggleTheme()" title="Toggle Light/Dark Mode">
+  ☀️
+</button>
+      <button class="btn-danger" onclick="logout()">Logout</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section id="announcementBanner" class="card banner hidden">
+      <div><strong>📢 Live Banner:</strong> <span id="announcementText"></span></div>
+      <span id="announcementTime" class="muted"></span>
+    </section>
+
+    <div class="stats-grid">
+      <div class="card stat-card">
+        <p class="muted">Eating Breakfast</p>
+        <h2 id="ownerBreakfastCount">25</h2>
+        <span class="muted">Live headcount</span>
+      </div>
+      <div class="card stat-card">
+        <p class="muted">Eating Lunch</p>
+        <h2 id="ownerLunchCount">25</h2>
+        <span class="muted" id="ownerGuestNote">+0 guest meals</span>
+      </div>
+      <div class="card stat-card">
+        <p class="muted">Eating Dinner</p>
+        <h2 id="ownerDinnerCount">25</h2>
+        <span class="muted">Live headcount</span>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div class="card">
+        <div class="card-header">
+          <h3>Update Today's Menu</h3>
+          <button class="btn-whatsapp" onclick="copyMenuForWhatsApp()">Copy for WhatsApp 📲</button>
+        </div>
+        <form class="stack" onsubmit="saveMenu(event)">
+          <label><span>Breakfast</span><input type="text" id="inputBreakfast" required /></label>
+          <label><span>Lunch</span><input type="text" id="inputLunch" required /></label>
+          <label><span>Dinner</span><input type="text" id="inputDinner" required /></label>
+          <button type="submit" class="btn-primary">Publish Menu</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h3>Post Announcement</h3>
+        <form class="stack" onsubmit="postAnnouncement(event)">
+          <label>
+            <span>Banner Message</span>
+            <textarea id="announcementInput" rows="4" placeholder="e.g., Sunday special Paneer Biryani at 1 PM!" required></textarea>
+          </label>
+          <div class="row-between">
+            <button type="button" class="btn-ghost" onclick="clearAnnouncement()">Clear</button>
+            <button type="submit" class="btn-primary">Post Banner</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div class="card">
+        <div class="card-header">
+          <h3>Fee & Attendance Tracker</h3>
+          <button class="btn-ghost" onclick="resetDemoData()">Reset Demo</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Student</th><th>Skipped</th><th>Net Bill</th><th>Status</th></tr></thead>
+            <tbody id="ownerStudentTable"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Expense Tracker & Profit Summary -->
+    <div class="two-col">
+      <div class="card">
+        <div class="card-header">
+          <h3>Daily Expense Tracker 💰</h3>
+          <button class="btn-ghost" onclick="exportMonthlyCSV()">Export CSV 📥</button>
+        </div>
+        <form class="stack" onsubmit="addExpense(event)">
+          <label>
+            <span>Item / Grocery</span>
+            <input type="text" id="expenseTitle" placeholder="e.g., Paneer 5kg & Vegetables" required />
+          </label>
+          <label>
+            <span>Amount (₹)</span>
+            <input type="number" id="expenseAmount" min="1" placeholder="e.g., 1450" required />
+          </label>
+          <button type="submit" class="btn-primary">Log Expense</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h3>Income vs Expenses</h3>
+        <div class="profit-grid">
+          <div class="mini-stat">
+            <span class="muted">Est. Income</span>
+            <strong id="ownerIncomeTotal">₹11,700</strong>
+          </div>
+          <div class="mini-stat">
+            <span class="muted">Expenses</span>
+            <strong id="ownerExpenseTotal" class="text-red">₹0</strong>
+          </div>
+          <div class="mini-stat">
+            <span class="muted">Net Profit</span>
+            <strong id="ownerProfitTotal" class="text-green">₹11,700</strong>
+          </div>
+        </div>
+        <div id="ownerExpenseList" class="feedback-list" style="margin-top:12px;"></div>
+      </div>
+    </div>
+
+      <div class="card">
+        <h3>Sunday Poll & Vibe Inbox</h3>
+        <div id="ownerPollSummary" class="poll-summary"></div>
+        <div id="ownerFeedbackList" class="feedback-list"></div>
+      </div>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profile — Ghar Ka Khana</title>
+  <link rel="stylesheet" href="profile.css" />
+</head>
+<body onload="initProfilePage()">
+  <header class="topbar">
+    <a href="#" class="brand">
+      <span class="logo">🍛</span>
+      <div>
+        <h1>Ghar Ka Khana</h1>
+        <p class="subtitle" id="profileRoleLabel">Profile</p>
+      </div>
+    </a>
+    <nav id="studentNav" class="nav-links desktop-nav">
+      <a href="menu.html">Menu</a>
+      <a href="billing.html">Billing & Vibe</a>
+      <a href="profile.html" class="active">Profile</a>
+      <button class="theme-btn" type="button" onclick="toggleTheme()" title="Toggle Light/Dark Mode">☀️</button>
+      <button class="btn-danger" onclick="logout()">Logout</button>
+    </nav>
+    <nav id="ownerNav" class="nav-links hidden">
+      <a href="admin.html">Dashboard</a>
+      <a href="profile.html" class="active">Profile</a>
+      <button class="theme-btn" type="button" onclick="toggleTheme()" title="Toggle Light/Dark Mode">☀️</button>
+      <button class="btn-danger" onclick="logout()">Logout</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- In-App Payment Reminder Banner -->
+    <section id="paymentReminderBanner" class="card banner reminder-banner hidden" style="margin-bottom: 16px;">
+      <div>
+        <strong>🔔 Payment Reminder:</strong>
+        <span id="paymentReminderText"></span>
+      </div>
+      <a href="billing.html" class="btn-primary-sm" style="text-decoration:none; white-space:nowrap;">Pay Now</a>
+    </section>
+    <div class="card">
+      <div class="card-header">
+        <h3>Edit Profile</h3>
+        <button class="theme-btn mobile-only" type="button" onclick="toggleTheme()" title="Toggle Light/Dark Mode">☀️</button>
+      </div>
+      <form class="stack" onsubmit="saveProfile(event)">
+        <label>
+          <span>Full Name</span>
+          <input type="text" id="profileName" required />
+        </label>
+        <label>
+          <span>Phone Number</span>
+          <input type="tel" id="profilePhone" required />
+        </label>
+        <label>
+          <span>Email (Optional)</span>
+          <input type="email" id="profileEmail" placeholder="you@example.com" />
+        </label>
+        <label>
+          <span>Room / Role Label</span>
+          <input type="text" id="profileRoom" required />
+        </label>
+        <div class="row-between">
+          <button type="button" class="btn-danger" onclick="logout()">Logout</button>
+          <button type="submit" class="btn-primary">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <!-- Mobile Bottom Nav (Student) -->
+  <nav id="studentBottomNav" class="bottom-nav">
+    <a href="menu.html"><span>🍽️</span>Menu</a>
+    <a href="billing.html"><span>💳</span>Bill</a>
+    <a href="profile.html" class="active"><span>👤</span>Profile</a>
+  </nav>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Today's Menu — Ghar Ka Khana</title>
+  <link rel="stylesheet" href="menu.css" />
+</head>
+<body onload="initMenuPage()">
+  <header class="topbar">
+
+    <a href="menu.html" class="brand">
+      <span class="logo">🍛</span>
+      <div>
+        <h1>Ghar Ka Khana</h1>
+        <p class="subtitle" id="welcomeUser">Student Portal</p>
+      </div>
+    </a>
+    <nav class="nav-links desktop-nav">
+      <a href="menu.html" class="active">Menu</a>
+      <a href="billing.html">Billing & Vibe</a>
+      <a href="profile.html">Profile</a>
+      <button id="themeToggleBtn" class="theme-btn" type="button" onclick="toggleTheme()" title="Toggle Light/Dark Mode">
+  ☀️
+</button>
+      <button class="btn-danger" onclick="logout()">Logout</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- In-App Payment Reminder Banner -->
+    <section id="paymentReminderBanner" class="card banner reminder-banner hidden">
+      <div>
+        <strong>🔔 Payment Reminder:</strong>
+        <span id="paymentReminderText"></span>
+      </div>
+      <a href="billing.html" class="btn-primary-sm" style="text-decoration:none; white-space:nowrap;">Pay Now</a>
+    </section>
+    
+    <!-- Live Announcement -->
+    <section id="announcementBanner" class="card banner hidden">
+      <div><strong>📢 Announcement:</strong> <span id="announcementText"></span></div>
+      <span id="announcementTime" class="muted"></span>
+    </section>
+
+    <!-- Bento Top Stats -->
+    <div class="bento-grid">
+      <div class="card stat-card accent-card">
+        <p class="muted">Pocket Money Saved 💸</p>
+        <h2 id="studentDeductionAmount">₹0</h2>
+        <span class="chip" id="savingsFunText">0 meals skipped</span>
+      </div>
+
+      <div class="card stat-card">
+        <p class="muted">Next Skip Cutoff ⏳</p>
+        <h2 id="cutoffTimer">--:--:--</h2>
+        <span class="muted" id="cutoffLabel">Calculating...</span>
+      </div>
+
+      <div class="card stat-card">
+        <p class="muted">Current Bill</p>
+        <h2 id="studentNetBill">₹3,000</h2>
+        <a href="billing.html" class="link-orange">Pay / View Split →</a>
+      </div>
+    </div>
+
+    <!-- Today's Menu & Quick Actions -->
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h3>Today's Menu & Attendance</h3>
+          <p class="muted small">Tap to skip/opt-in, or bring a friend for +₹80.</p>
+        </div>
+        <span id="todayDate" class="pill"></span>
+      </div>
+      <div id="studentMealList" class="meal-list"></div>
+    </div>
+
+    <!-- 7-Day Weekly Menu Calendar -->
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h3>Weekly Menu Calendar 📅</h3>
+          <p class="muted small">Plan your week and skip smartly.</p>
+        </div>
+        <span class="pill">Mon – Sun</span>
+      </div>
+      <div id="weeklyDayTabs" class="day-tabs"></div>
+      <div id="weeklyMenuPreview" class="weekly-preview"></div>
+    </div>
+
+    <!-- Bottom Row: Guest Pass + Sunday Special Poll -->
+    <div class="two-col">
+      <div class="card">
+        <div class="card-header">
+          <h3>Bring a Friend (+1 Pass) 🤝</h3>
+          <span class="pill">₹80 / meal</span>
+        </div>
+        <p class="muted small">Hostel friend dropping by? Add a guest meal straight to your bill.</p>
+        <div class="guest-row">
+          <div>
+            <strong id="guestCountDisplay">0</strong>
+            <span class="muted">guest meals added</span>
+          </div>
+          <div class="guest-btns">
+            <button class="btn-ghost" onclick="updateGuestMeals(-1)">−</button>
+            <button class="btn-primary-sm" onclick="updateGuestMeals(1)">+ Add Friend</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h3>Sunday Special Poll 🗳️</h3>
+          <span class="pill" id="pollStatusPill">Live</span>
+        </div>
+        <p class="muted small">Vote for what the kitchen should cook this Sunday.</p>
+        <div id="studentPollList" class="poll-list"></div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Mobile Bottom Nav -->
+  <nav class="bottom-nav">
+    <a href="menu.html" class="active"><span>🍽️</span>Menu</a>
+    <a href="billing.html"><span>💳</span>Bill</a>
+    <a href="profile.html"><span>👤</span>Profile</a>
+  </nav>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Billing & Vibe — Ghar Ka Khana</title>
+  <link rel="stylesheet" href="billing.css" />
+</head>
+<body onload="initBillingPage()">
+  <header class="topbar">
+    <a href="menu.html" class="brand">
+      <span class="logo">🍛</span>
+      <div>
+        <h1>Ghar Ka Khana</h1>
+        <p class="subtitle">Billing & Quick Vibe Check</p>
+      </div>
+    </a>
+    <nav class="nav-links desktop-nav">
+      <a href="menu.html">Menu</a>
+      <a href="billing.html" class="active">Billing & Vibe</a>
+      <a href="profile.html">Profile</a>
+      <button class="theme-btn" type="button" onclick="toggleTheme()" title="Toggle Light/Dark Mode">☀️</button>
+      <button class="btn-danger" onclick="logout()">Logout</button>
+    </nav>
+  </header>
+
+  <main class="container">
+
+    <!-- In-App Payment Reminder Banner -->
+    <section id="paymentReminderBanner" class="card banner reminder-banner hidden">
+      <div>
+        <strong>🔔 Payment Reminder:</strong>
+        <span id="paymentReminderText"></span>
+      </div>
+      <a href="billing.html" class="btn-primary-sm" style="text-decoration:none; white-space:nowrap;">Pay Now</a>
+    </section>
+    
+    <!-- Top Row: 2 Equal Cards -->
+    <div class="two-col">
+      <!-- Smart Bill Card -->
+      <div class="card">
+        <div class="card-header">
+          <h3>Monthly Bill Split</h3>
+          <span id="studentPayBadge" class="badge pending">Pending</span>
+        </div>
+        <div class="bill-summary">
+          <div class="bill-row">
+            <span>Base Monthly Fee</span>
+            <span>₹3,000</span>
+          </div>
+          <div class="bill-row">
+            <span>Skip Deductions (<span id="billSkipQty">0</span> × ₹50)</span>
+            <span class="text-green" id="billDeduct">-₹0</span>
+          </div>
+          <div class="bill-row">
+            <span>Guest Meals (<span id="billGuestQty">0</span> × ₹80)</span>
+            <span class="text-orange" id="billGuestAmt">+₹0</span>
+          </div>
+          <hr />
+          <div class="bill-row total">
+            <span>Total Payable</span>
+            <span id="billTotal">₹3,000</span>
+          </div>
+        </div>
+        <div class="btn-stack">
+          <a id="upiDeepLink" class="btn-primary upi-link" href="#">Open GPay / PhonePe</a>
+          <button id="payNowBtn" class="btn-ghost" onclick="payMonthlyBill()">Mark as Paid (Demo)</button>
+        </div>
+      </div>
+
+      <!-- 1-Tap Emoji Vibe Check + Optional Note -->
+      <div class="card">
+        <h3>Rate Today's Food ✨</h3>
+        <p class="muted small">Tap a vibe — no long forms needed.</p>
+        <div class="vibe-row">
+          <button class="vibe-btn" onclick="selectVibe('🔥 Fire')">🔥 Fire</button>
+          <button class="vibe-btn" onclick="selectVibe('😐 Mid')">😐 Mid</button>
+          <button class="vibe-btn" onclick="selectVibe('💀 Needs Work')">💀 Needs Work</button>
+        </div>
+
+        <form class="stack" onsubmit="submitFeedback(event)">
+          <textarea id="feedbackInput" rows="4" placeholder="Optional note: e.g., less oil in dinner sabzi, or request Paneer Tikka!"></textarea>
+          <div class="row-end">
+            <button type="submit" class="btn-primary auto-w">Send Vibe Check</button>
+          </div>
+        </form>
+      </div>
+    </div> <!-- ✅ Closed two-col HERE -->
+
+    <!-- Bottom Row: Full-Width 30-Day Attendance Heatmap -->
+    <div class="card" style="margin-top: 18px;">
+      <div class="card-header">
+        <div>
+          <h3>Monthly Attendance Heatmap 📅</h3>
+          <p class="muted small">Your last 30 days at a glance.</p>
+        </div>
+        <div class="legend">
+          <span><i class="dot ate"></i>All Ate</span>
+          <span><i class="dot mixed"></i>Mixed</span>
+          <span><i class="dot skip"></i>All Skipped</span>
+          <span><i class="dot upcoming"></i>Upcoming</span>
+        </div>
+      </div>
+      <div id="attendanceHeatmap" class="heatmap-grid"></div>
+    </div>
+  </main>
+
+  <!-- Complaint / Vibe Ticket Tracker -->
+    <div class="card" style="margin-top: 18px;">
+      <div class="card-header">
+        <div>
+          <h3>Your Support Tickets 🎫</h3>
+          <p class="muted small">Track replies from the mess kitchen.</p>
+        </div>
+      </div>
+      <div id="studentTicketList" class="ticket-list"></div>
+    </div>
+
+  <nav class="bottom-nav">
+    <a href="menu.html"><span>🍽️</span>Menu</a>
+    <a href="billing.html" class="active"><span>💳</span>Bill</a>
+    <a href="profile.html"><span>👤</span>Profile</a>
+  </nav>
+
+  <script src="app.js"></script>
+</body>
+</html>
